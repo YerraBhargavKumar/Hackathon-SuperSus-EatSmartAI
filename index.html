@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Eat Smart AI - Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Eat Smart AI</div>
+    <button class="nav-toggle" aria-label="toggle navigation">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="login.html" target="_blank">Login</a></li>
+      <li><a href="signup.html" target="_blank">Signup</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero hero-angled">
+    <div class="hero-inner">
+      <h1>Personalised AI Diet Coaching</h1>
+      <p>Track your meals, get flexible add-ons, and level up your health — one streak at a time.</p>
+      <a href="signup.html" class="btn">Get Started — It’s Free</a>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="phone-mockup">
+        <div class="screen-glow"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="showcase reveal">
+      <h2>What makes us different</h2>
+      <div class="grid grid-4">
+        <article class="feature card">
+          <h3>Flexible Add-ons</h3>
+          <p>We don't force dishes. We suggest quick add-ons to balance any meal you love.</p>
+        </article>
+
+        <article class="feature card">
+          <h3>Photo-to-Meal Flow (Demo)</h3>
+          <p>Upload — map — get calories. We show the flow now; AI will automate this later.</p>
+        </article>
+
+        <article class="feature card">
+          <h3>Gamified Progress</h3>
+          <p>Earn XP for daily goals, unlock avatar growth, and collect month-end stars.</p>
+        </article>
+
+        <article class="feature card">
+          <h3>Personalization</h3>
+          <p>Plans adapt to dietary preference, goals and daily progress — not the other way around.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="gamification reveal">
+      <h2>Gamification Snapshot</h2>
+      <div class="grid grid-3">
+        <div class="card stat">
+          <h3>🔥 Daily Streak</h3>
+          <p class="big">7 days</p>
+        </div>
+        <div class="card stat">
+          <h3>🏆 Current Level</h3>
+          <p class="big">4</p>
+        </div>
+        <div class="card stat">
+          <h3>⭐ Month Stars</h3>
+          <p class="big">14</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="content" class="reflow reveal">
+      <h2>Try the Demo Flow</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Step 1 — Enter your profile</h3>
+          <p>Provide basics like weight, height and goal. We compute your daily targets using standard BMR formulas.</p>
+        </div>
+        <div class="card">
+          <h3>Step 2 — Log a meal</h3>
+          <p>Select or upload a meal image (demo mapping). Get calories and quick add-on suggestions.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3 mt-24">
+        <div class="card">Random info block 1</div>
+        <div class="card">Random info block 2</div>
+        <div class="card">Random info block 3</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2025 Eat Smart AI — Demo. Not medical advice.</p>
+      <div class="socials">Made for hackathon • Liger Gaming</div>
+    </div>
+  </footer>
+
+  <script>
+    // simple nav toggle
+    const toggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    toggle.addEventListener('click', ()=> navLinks.classList.toggle('open'));
+
+    // Scroll reveal for all pages
+    const reveals = document.querySelectorAll('.reveal, .reflow');
+    const revealOnScroll = () => {
+      const trigger = window.innerHeight * 0.9;
+      reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < trigger) el.classList.add('shown');
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+</body>
+</html>

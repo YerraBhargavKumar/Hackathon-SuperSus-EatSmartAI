@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile - Eat Smart AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Eat Smart AI</div>
+    <button class="nav-toggle" aria-label="toggle navigation">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="profile.html" class="active">Profile</a></li>
+      <li><a href="login.html" target="_blank">Login</a></li>
+      <li><a href="signup.html" target="_blank">Signup</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero small hero-angled">
+    <div class="hero-inner">
+      <h1>Your Profile</h1>
+      <p>See streaks, levels, and avatar progression — a visual trophy for healthy habits.</p>
+    </div>
+  </header>
+
+  <main class="profile-main">
+    <section class="profile-top reveal">
+      <div class="profile-left">
+        <!-- Avatar container -->
+        <div class="avatar-wrap">
+          <div class="avatar" id="avatar">
+            <!-- fallback avatar image -->
+            <img src="PROFILE.jpg" alt="avatar">
+            <div class="avatar-badge" id="levelBadge">Lv 4</div>
+          </div>
+          <div class="xp-wrap">
+            <div class="xp-bar">
+              <div class="xp-fill" id="xpFill" style="width:0%"></div>
+            </div>
+            <div class="xp-meta">
+              <span id="xpText">XP 320 / 500</span>
+              <button class="mini-btn" id="gainXpBtn">+ Earn 60 XP (demo)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-right">
+        <h3>Weekly Streak</h3>
+        <canvas id="streakChart"></canvas>
+        <p class="muted">Graph shows levels gained per week. Smooth animation on load.</p>
+      </div>
+    </section>
+
+    <section class="achievement-section reveal">
+      <h2>Month-end Stars</h2>
+      <div class="grid grid-4">
+        <div class="card">⭐ Week 1: 3</div>
+        <div class="card">⭐ Week 2: 4</div>
+        <div class="card">⭐ Week 3: 5</div>
+        <div class="card">⭐ Week 4: 4</div>
+      </div>
+    </section>
+    <section class="leaderboard">
+  <h2>🏆 Leaderboard</h2>
+  <ul>
+    <li class="leaderboard-entry me">
+      <span class="rank">#1</span>
+      <img src="avatar1.png" alt="User Avatar">
+      <span class="username">Liger</span>
+      <span class="xp">1200 XP</span>
+    </li>
+    <li class="leaderboard-entry">
+      <span class="rank">#2</span>
+      <img src="avatar2.png" alt="User Avatar">
+      <span class="username">Shadow</span>
+      <span class="xp">1100 XP</span>
+    </li>
+    <li class="leaderboard-entry">
+      <span class="rank">#3</span>
+      <img src="avatar3.png" alt="User Avatar">
+      <span class="username">Blaze</span>
+      <span class="xp">950 XP</span>
+    </li>
+  </ul>
+</section>
+
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2025 Eat Smart AI — Demo.</p>
+    </div>
+  </footer>
+
+<script>
+  // nav toggle
+  document.querySelector('.nav-toggle').addEventListener('click', ()=> {
+    document.querySelector('.nav-links').classList.toggle('open');
+  });
+
+  // Chart (levels vs weeks)
+  const ctx = document.getElementById('streakChart').getContext('2d');
+  const streakChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Week 1','Week 2','Week 3','Week 4','Week 5','Week 6'],
+      datasets: [{
+        label: 'Levels Up',
+        data: [1,2,3,4,3,5],
+        borderColor: '#fff',
+        backgroundColor: 'rgba(255,255,255,0.15)',
+        fill: true,
+        tension: 0.4,
+        pointRadius: 6,
+        pointHoverRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend:{ display:false } },
+      animation: { duration: 1400, easing: 'easeOutCubic' },
+      scales: {
+        x: { ticks:{ color:'#fff' }, grid:{ display:false } },
+        y: { beginAtZero:true, ticks:{ color:'#fff' }, grid:{ color:'rgba(255,255,255,0.08)' } }
+      }
+    }
+  });
+
+  // Avatar + XP logic (demo)
+  let xp = 320;
+  let xpThreshold = 500; // next level
+  let level = 4;
+  const xpFill = document.getElementById('xpFill');
+  const xpText = document.getElementById('xpText');
+  const levelBadge = document.getElementById('levelBadge');
+  const avatar = document.getElementById('avatar');
+
+  function updateXpUI(){
+    const pct = Math.min(100, Math.round((xp / xpThreshold)*100));
+    xpFill.style.width = pct + '%';
+    xpText.textContent = `XP ${xp} / ${xpThreshold}`;
+    levelBadge.textContent = `Lv ${level}`;
+    // avatar scaling based on level (demo mapping): base scale + 0.08 * level
+    const scale = 1 + (level - 1) * 0.08;
+    avatar.style.transform = `scale(${scale})`;
+    avatar.style.boxShadow = `0 10px ${10 + level*3}px rgba(0,0,0,0.18)`;
+  }
+  updateXpUI();
+
+  document.getElementById('gainXpBtn').addEventListener('click', ()=>{
+    xp += 60;
+    // level up if reached
+    if(xp >= xpThreshold){
+      xp -= xpThreshold;
+      level += 1;
+      xpThreshold = Math.round(xpThreshold * 1.25); // next threshold grows
+      // small celebration animation
+      avatar.classList.add('level-up');
+      setTimeout(()=> avatar.classList.remove('level-up'), 1200);
+    }
+    updateXpUI();
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const revealOnScroll = () => {
+    const trigger = window.innerHeight * 0.9;
+    reveals.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < trigger) el.classList.add('shown');
+    });
+  };
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('load', revealOnScroll);
+
+  
+</script>
+</body>
+</html>
